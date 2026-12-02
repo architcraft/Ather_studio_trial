@@ -1,0 +1,958 @@
+!<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Studio | Digital Product & Brand Agency</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-purple-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Aether<span class="text-brand-600 dark:text-brand-400">.studio</span></span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Services</a>
+                    <a href="#work" class="text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Selected Work</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Process</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle + CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <i id="theme-icon-sun" class="fa-solid fa-sun hidden text-amber-400 text-base"></i>
+                        <i id="theme-icon-moon" class="fa-solid fa-moon text-slate-700 text-base"></i>
+                    </button>
+
+                    <!-- Desktop CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md shadow-brand-500/25 hover:shadow-brand-500/40 transition-all">
+                        Start a Project
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Mobile Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars text-lg w-5 h-5 flex items-center justify-center"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Services</a>
+            <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Selected Work</a>
+            <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Process</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md">
+                    Start a Project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-48 lg:pb-36 overflow-hidden">
+            <!-- Decorative Ambient Background Blobs -->
+            <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 bg-brand-400/20 dark:bg-brand-600/20 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-blob"></div>
+                <div class="absolute top-20 -right-20 w-72 h-72 sm:w-96 sm:h-96 bg-purple-400/20 dark:bg-purple-600/20 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+                <div class="absolute -bottom-24 left-1/3 w-72 h-72 sm:w-96 sm:h-96 bg-pink-400/20 dark:bg-pink-600/15 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Availability Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-700/50 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-medium mb-8">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    Booking Q4/Q1 Client Partnerships
+                </div>
+
+                <!-- Hero Headline -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.1]">
+                    We craft digital products that <span class="bg-gradient-to-r from-brand-600 via-purple-600 to-pink-500 dark:from-brand-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">scale & inspire.</span>
+                </h1>
+
+                <!-- Hero Subheadline -->
+                <p class="mt-6 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Aether Studio is an independent design and engineering agency partnering with ambitious startups and global brands to build high-converting web platforms and memorable identities.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all hover:-translate-y-0.5">
+                        Explore Our Work
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm transition-all hover:-translate-y-0.5">
+                        Book a Discovery Call
+                    </a>
+                </div>
+
+                <!-- Key Metrics Bar -->
+                <div class="mt-16 sm:mt-24 pt-10 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">85+</div>
+                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Products Launched</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">99%</div>
+                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Client Satisfaction</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">$420M</div>
+                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Client Capital Raised</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">14</div>
+                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Design Awards</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services / Features Grid Section -->
+        <section id="services" class="py-20 sm:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-wider">What We Do</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        End-to-end digital capabilities built for growth.
+                    </h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+                        We bridge the gap between aesthetic vision and technical execution, delivering resilient products under one roof.
+                    </p>
+                </div>
+
+                <!-- 6-Card Services Grid -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Service 1 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">UI/UX Product Design</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            User-centered interfaces, interactive prototypes, and comprehensive design systems engineered for clarity and delight.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Full-Stack Web Engineering</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Lightning-fast web applications built with modern frameworks, clean architecture, and rock-solid API integrations.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Brand Identity & Strategy</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Distinctive visual identities, typography systems, and brand guidelines that command authority in crowded markets.
+                        </p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Mobile App Experiences</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Native-feel iOS and Android applications designed with fluid gestures, offline resilience, and high retention.
+                        </p>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Conversion & Growth Ops</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Data-driven landing page optimization, A/B experimentation, and technical SEO to maximize customer acquisition.
+                        </p>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">AI Workflow Integration</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Custom LLM interfaces, intelligent search pipelines, and automated workflows tailored to your business data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Project Showcase Section -->
+        <section id="work" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="max-w-xl">
+                        <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            Selected Case Studies
+                        </h2>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300 text-base">
+                            Filter through our recent partnerships across product design, web engineering, and brand systems.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div id="portfolio-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-md shadow-brand-500/20 transition-all">
+                            All Work
+                        </button>
+                        <button data-filter="web" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Web Apps
+                        </button>
+                        <button data-filter="branding" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Branding
+                        </button>
+                        <button data-filter="mobile" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Mobile UI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                    <article data-category="web" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/312e81/e0e7ff?text=NovaPay+Fintech+Dashboard" 
+                                 onerror="this.src='https://placehold.co/800x500/4f46e5/ffffff?text=NovaPay'" 
+                                 alt="NovaPay Fintech Dashboard" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Web App
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    NovaPay Treasury OS
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Real-time multi-currency financial dashboard and automated payroll platform built for distributed enterprises.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">React</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">FinTech</span>
+                                </div>
+                                <button onclick="openProjectModal('NovaPay Treasury OS', 'Web App', 'We redesigned NovaPay from the ground up, reducing onboarding time by 64% and processing over $1.2B in annualized volume. Built with a custom real-time charting engine and modular design system.', 'https://placehold.co/800x500/312e81/e0e7ff?text=NovaPay+Fintech+Dashboard')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 2 -->
+                    <article data-category="branding" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/064e3b/d1fae5?text=Verdant+Botanicals+Identity" 
+                                 onerror="this.src='https://placehold.co/800x500/059669/ffffff?text=Verdant'" 
+                                 alt="Verdant Botanicals Brand Identity" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Branding
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    Verdant Botanicals Rebrand
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Complete visual overhaul, sustainable packaging design, and headless e-commerce storefront for a clean skincare pioneer.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Identity</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">E-Commerce</span>
+                                </div>
+                                <button onclick="openProjectModal('Verdant Botanicals Rebrand', 'Branding & Web', 'A tactile visual system inspired by apothecary typography and organic textures. Post-launch conversion rates climbed by 41% across mobile and desktop channels.', 'https://placehold.co/800x500/064e3b/d1fae5?text=Verdant+Botanicals+Identity')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 3 -->
+                    <article data-category="mobile" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/701a75/fae8ff?text=Pulse+AI+Fitness+Coach" 
+                                 onerror="this.src='https://placehold.co/800x500/9333ea/ffffff?text=Pulse+AI'" 
+                                 alt="Pulse AI Fitness Coach App" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Mobile UI
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    Pulse Adaptive Health App
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Biometric recovery tracking and personalized workout coaching app powered by wearable sensor telemetry.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">iOS / Android</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI</span>
+                                </div>
+                                <button onclick="openProjectModal('Pulse Adaptive Health App', 'Mobile Product', 'Featured in the App Store with a 4.9-star rating across 18,000+ reviews. We crafted micro-interactions and haptic feedback loops that boosted 30-day retention to 68%.', 'https://placehold.co/800x500/701a75/fae8ff?text=Pulse+AI+Fitness+Coach')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 4 -->
+                    <article data-category="web" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/0f172a/38bdf8?text=CloudGrid+DevOps+Console" 
+                                 onerror="this.src='https://placehold.co/800x500/0284c7/ffffff?text=CloudGrid'" 
+                                 alt="CloudGrid DevOps Console" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Web App
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    CloudGrid Edge Telemetry
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Zero-latency observability console and Kubernetes cluster visualizer built for high-throughput engineering teams.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">TypeScript</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">SaaS</span>
+                                </div>
+                                <button onclick="openProjectModal('CloudGrid Edge Telemetry', 'Web Platform', 'Engineered to render 50,000+ live telemetry nodes at 60fps using WebGL canvas acceleration and keyboard-first command palettes.', 'https://placehold.co/800x500/0f172a/38bdf8?text=CloudGrid+DevOps+Console')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 5 -->
+                    <article data-category="branding" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/7c2d12/ffedd5?text=Kinetix+Architecture+Studio" 
+                                 onerror="this.src='https://placehold.co/800x500/ea580c/ffffff?text=Kinetix'" 
+                                 alt="Kinetix Architecture Studio" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Branding
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    Kinetix Spatial Architecture
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Monograph editorial design, bespoke Swiss grid system, and interactive 3D portfolio showcase for an architectural firm.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Editorial</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3D Web</span>
+                                </div>
+                                <button onclick="openProjectModal('Kinetix Spatial Architecture', 'Brand & Editorial', 'Winner of the Digital Design Excellence Award, combining Swiss modernist typography with interactive spatial blueprints.', 'https://placehold.co/800x500/7c2d12/ffedd5?text=Kinetix+Architecture+Studio')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 6 -->
+                    <article data-category="mobile" class="project-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/800x500/1e1b4b/c7d2fe?text=Wayfarer+Offline+Maps" 
+                                 onerror="this.src='https://placehold.co/800x500/4338ca/ffffff?text=Wayfarer'" 
+                                 alt="Wayfarer Offline Maps App" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                                Mobile UI
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                    Wayfarer Trail Navigation
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Topographic vector mapping, satellite SOS alerts, and curated backcountry trail guides engineered for zero-signal environments.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Mobile UI</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Maps</span>
+                                </div>
+                                <button onclick="openProjectModal('Wayfarer Trail Navigation', 'Mobile App', 'Designed high-contrast sunlight-readable map themes and one-handed gesture controls for alpine and backcountry explorers.', 'https://placehold.co/800x500/1e1b4b/c7d2fe?text=Wayfarer+Offline+Maps')" 
+                                        class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process / How We Work Section -->
+        <section id="process" class="py-20 sm:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-wider">Our Methodology</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        From concept to launch in weeks, not months.
+                    </h2>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <span class="text-4xl font-black text-brand-500/20 dark:text-brand-400/20">01</span>
+                        <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Discovery & Audit</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            We align on business KPIs, user pain points, and technical constraints to map out a high-impact roadmap.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <span class="text-4xl font-black text-brand-500/20 dark:text-brand-400/20">02</span>
+                        <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Rapid Prototyping</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Interactive wireframes and visual direction sprints allow you to test user flows before a single line of production code is written.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <span class="text-4xl font-black text-brand-500/20 dark:text-brand-400/20">03</span>
+                        <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Agile Engineering</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Weekly staging releases with clean, tested, and accessible code built for speed and effortless future scaling.
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <span class="text-4xl font-black text-brand-500/20 dark:text-brand-400/20">04</span>
+                        <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Launch & Scale</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Seamless deployment, performance monitoring, and iterative growth experiments to drive sustained ROI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section with Form Validation -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    <!-- Left Column: Direct Info -->
+                    <div class="lg:col-span-5">
+                        <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            Let’s build something extraordinary together.
+                        </h2>
+                        <p class="mt-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            Tell us about your timeline, goals, and vision. Our founding partners respond to every inquiry within one business day.
+                        </p>
+
+                        <div class="mt-8 space-y-5">
+                            <!-- Email Copy Box -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Direct Email</div>
+                                        <div id="agency-email" class="text-sm font-semibold text-slate-900 dark:text-white">hello@aether.studio</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyEmail()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- Location Box -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Studios</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white">San Francisco • London • Remote</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="p-6 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Name Field -->
+                                <div>
+                                    <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                        Your Name <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="text" id="name" name="name" placeholder="Alex Morgan" required
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <p id="error-name" class="hidden mt-1.5 text-xs font-medium text-rose-500">Please enter your full name.</p>
+                                </div>
+
+                                <!-- Email Field -->
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                        Work Email <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="email" id="email" name="email" placeholder="alex@company.com" required
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <p id="error-email" class="hidden mt-1.5 text-xs font-medium text-rose-500">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+
+                            <!-- Service & Budget Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="service" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                        Primary Interest
+                                    </label>
+                                    <select id="service" name="service"
+                                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                        <option value="Web Product & Engineering">Web Product & Engineering</option>
+                                        <option value="UI/UX Design System">UI/UX Design System</option>
+                                        <option value="Brand Identity & Strategy">Brand Identity & Strategy</option>
+                                        <option value="Mobile Application">Mobile Application</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="budget" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                        Estimated Budget
+                                    </label>
+                                    <select id="budget" name="budget"
+                                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                        <option value="$15k - $30k">$15k – $30k</option>
+                                        <option value="$30k - $60k" selected>$30k – $60k</option>
+                                        <option value="$60k - $100k">$60k – $100k</option>
+                                        <option value="$100k+">$100k+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Project Details -->
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                    Project Brief <span class="text-rose-500">*</span>
+                                </label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell us about your product, goals, and target launch window..." required
+                                          class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all resize-y"></textarea>
+                                <p id="error-message" class="hidden mt-1.5 text-xs font-medium text-rose-500">Please share a brief overview (at least 15 characters).</p>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn"
+                                    class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all flex items-center justify-center gap-2">
+                                <span>Send Project Inquiry</span>
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+                <span class="font-bold text-lg text-slate-900 dark:text-white">Aether.studio</span>
+            </div>
+
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center">
+                &copy; <span id="current-year"></span> Aether Digital Studio. All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="#" aria-label="Dribbble" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-dribbble"></i>
+                </a>
+                <a href="#" aria-label="GitHub" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div class="relative aspect-[16/9] bg-slate-200 dark:bg-slate-800">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300"></span>
+                <h3 id="modal-title" class="mt-3 text-2xl font-bold text-slate-900 dark:text-white"></h3>
+                <p id="modal-desc" class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors">
+                        Close
+                    </button>
+                    <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white transition-colors">
+                        Request Similar Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Dynamic Copyright Year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Dark / Light Mode Theme Management
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            function updateThemeIcons(isDark) {
+                if (isDark) {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Initialize theme from localStorage or OS preference
+            const savedTheme = localStorage.getItem('aether-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            
+            if (initialDark) {
+                htmlEl.classList.add('dark');
+            }
+            updateThemeIcons(initialDark);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                localStorage.setItem('aether-theme', isDark ? 'dark' : 'light');
+                updateThemeIcons(isDark);
+                showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled', 'info');
+            });
+
+            // 3. Mobile Navigation Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu(forceClose = false) {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            // 4. Interactive Portfolio Category Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button styling
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.add('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                            card.classList.remove('hidden');
+                            card.classList.add('animate-fade-in');
+                        } else {
+                            card.classList.add('hidden');
+                            card.classList.remove('animate-fade-in');
+                        }
+                    });
+                });
+            });
+
+            // 5. Contact Form Validation & Submission Handler
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const errorName = document.getElementById('error-name');
+            const errorEmail = document.getElementById('error-email');
+            const errorMessage = document.getElementById('error-message');
+
+            function validateField(input, errorEl, condition) {
+                if (!condition) {
+                    input.classList.add('border-rose-500', 'focus:ring-rose-500');
+                    input.classList.remove('border-slate-200', 'dark:border-slate-800', 'focus:ring-brand-500');
+                    errorEl.classList.remove('hidden');
+                    return false;
+                } else {
+                    input.classList.remove('border-rose-500', 'focus:ring-rose-500');
+                    input.classList.add('border-slate-200', 'dark:border-slate-800', 'focus:ring-brand-500');
+                    errorEl.classList.add('hidden');
+                    return true;
+                }
+            }
+
+            // Real-time validation feedback on blur
+            nameInput.addEventListener('blur', () => {
+                validateField(nameInput, errorName, nameInput.value.trim().length >= 2);
+            });
+            emailInput.addEventListener('blur', () => {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                validateField(emailInput, errorEmail, emailRegex.test(emailInput.value.trim()));
+            });
+            messageInput.addEventListener('blur', () => {
+                validateField(messageInput, errorMessage, messageInput.value.trim().length >= 15);
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const isNameValid = validateField(nameInput, errorName, nameInput.value.trim().length >= 2);
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const isEmailValid = validateField(emailInput, errorEmail, emailRegex.test(emailInput.value.trim()));
+                const isMessageValid = validateField(messageInput, errorMessage, messageInput.value.trim().length >= 15);
+
+                if (!isNameValid || !isEmailValid || !isMessageValid) {
+                    showToast('Please fix the highlighted errors in the form.', 'error');
+                    return;
+                }
+
+                // Simulate sending state
+                const submitBtn = document.getElementById('submit-btn');
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Sending Inquiry...</span>';
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalContent;
+                    showToast(`Thanks ${nameInput.value.trim()}! We've received your brief and will reply within 24h.`, 'success');
+                    contactForm.reset();
+                }, 900);
+            });
+        });
+
+        // 6. Toast Notification Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-400',
+                info: 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-brand-500'
+            };
+
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-white text-lg"></i>',
+                info: '<i class="fa-solid fa-circle-info text-brand-400 dark:text-brand-600 text-lg"></i>'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-l-4 ${styles[type]} animate-fade-in transition-all duration-300`;
+            toast.innerHTML = `
+                ${icons[type]}
+                <p class="text-sm font-medium flex-1">${message}</p>
+                <button onclick="this.parentElement.remove()" aria-label="Dismiss notification" class="opacity-70 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // 7. Clipboard Copy Helper (using execCommand for iFrame compatibility)
+        function copyEmail() {
+            const emailText = document.getElementById('agency-email').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email address copied to clipboard!', 'success');
+            } catch (err) {
+                showToast('Could not copy email address.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 8. Project Modal Controls
+        function openProjectModal(title, category, description, imageUrl) {
+            const modal = document.getElementById('project-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-desc').textContent = description;
+            document.getElementById('modal-img').src = imageUrl;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+    </script>
+</body>
+</html>
